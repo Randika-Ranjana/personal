@@ -1,0 +1,1030 @@
+/* Advanced Portfolio Styles */
+
+/* ===============================
+   LOADING SCREEN STYLES
+=============================== */
+#loadingScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #000000 0%, #0a0a0a 30%, #1a0d1a 70%, #000000 100%);
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  opacity: 1;
+  transition: opacity 0.5s ease-out;
+}
+
+.loader-text {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: bold;
+  color: #00ffff;
+  text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff, 0 0 60px #00ffff;
+  animation: pulse-glow 2s infinite alternate;
+  margin-bottom: 3rem;
+  letter-spacing: 0.2em;
+  font-family: 'Courier New', monospace;
+}
+
+.loader-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin-bottom: 2rem;
+}
+
+.loader-ring {
+  position: absolute;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  animation: spin 2s linear infinite;
+}
+
+.loader-ring:nth-child(1) {
+  width: 200px;
+  height: 200px;
+  border-top: 3px solid #00ffff;
+  border-right: 3px solid #00ffff;
+  animation-duration: 2s;
+}
+
+.loader-ring:nth-child(2) {
+  width: 160px;
+  height: 160px;
+  top: 20px;
+  left: 20px;
+  border-top: 3px solid #ff6b6b;
+  border-left: 3px solid #ff6b6b;
+  animation-duration: 1.5s;
+  animation-direction: reverse;
+}
+
+.loader-ring:nth-child(3) {
+  width: 120px;
+  height: 120px;
+  top: 40px;
+  left: 40px;
+  border-top: 3px solid #4ecdc4;
+  border-bottom: 3px solid #4ecdc4;
+  animation-duration: 1s;
+}
+
+.loading-progress {
+  width: 300px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #00ffff, #ff00ff, #ffff00);
+  border-radius: 2px;
+  animation: loading-progress 3s ease-in-out;
+  transform-origin: left;
+}
+
+/* ===============================
+   CURSOR STYLES
+=============================== */
+.cursor-dot,
+.cursor-outline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  mix-blend-mode: difference;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: #00ffff;
+  transition: width 0.2s ease, height 0.2s ease;
+  box-shadow: 0 0 10px #00ffff, 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+.cursor-outline {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #00ffff;
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+}
+
+.cursor-outline.expand {
+  width: 50px;
+  height: 50px;
+  border-color: #ff00ff;
+}
+
+/* ===============================
+   PARTICLE SYSTEM
+=============================== */
+#particles-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.3;
+}
+
+/* ===============================
+   MATRIX RAIN EFFECT
+=============================== */
+.matrix-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+  opacity: 0.05;
+}
+
+.matrix-rain {
+  position: absolute;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  color: #00ff41;
+  animation: matrix-fall linear infinite;
+  white-space: nowrap;
+}
+
+/* ===============================
+   GLITCH EFFECTS
+=============================== */
+.glitch {
+  position: relative;
+  color: #00ffff;
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  animation: glitch-skew 1s infinite linear alternate-reverse;
+  text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff, 0 0 60px rgba(0, 255, 255, 0.5);
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.glitch::before {
+  animation: glitch-anim-1 0.5s infinite linear alternate-reverse;
+  color: #ff0040;
+  z-index: -1;
+}
+
+.glitch::after {
+  animation: glitch-anim-2 1s infinite linear alternate-reverse;
+  color: #00ff40;
+  z-index: -2;
+}
+
+.glitch-text {
+  position: relative;
+}
+
+.glitch-text:hover {
+  animation: glitch-skew 0.3s ease-in-out;
+}
+
+/* ===============================
+   NEON EFFECTS
+=============================== */
+.neon-border {
+  position: relative;
+  background: linear-gradient(45deg, #00ffff, #ff00ff, #00ff88, #00ffff);
+  background-size: 400% 400%;
+  animation: neon-border-animate 3s ease infinite;
+  padding: 2px;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.4), 0 0 60px rgba(0, 255, 255, 0.2);
+}
+
+.neon-content {
+  background: rgba(5, 5, 5, 0.98);
+  border-radius: 10px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 255, 255, 0.1);
+}
+
+.neon-button {
+  background: transparent;
+  border: 2px solid #00ffff;
+  color: #00ffff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.neon-button:hover {
+  background: #00ffff;
+  color: #000;
+  box-shadow: 0 0 30px #00ffff, inset 0 0 30px rgba(0, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.neon-button-primary {
+  background: linear-gradient(45deg, #00ffff, #0080ff);
+  border: none;
+  color: #000;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+}
+
+.neon-button-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 255, 255, 0.6);
+  background: linear-gradient(45deg, #00d4ff, #0066cc);
+}
+
+.neon-button-secondary {
+  background: transparent;
+  border: 2px solid #ff00ff;
+  color: #ff00ff;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.neon-button-secondary:hover {
+  background: #ff00ff;
+  color: #000;
+  box-shadow: 0 0 30px #ff00ff;
+  transform: translateY(-3px);
+}
+
+.neon-button-small {
+  background: transparent;
+  border: 1px solid #00ffff;
+  color: #00ffff;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.neon-button-small:hover {
+  background: #00ffff;
+  color: #000;
+  box-shadow: 0 0 20px #00ffff;
+}
+
+/* ===============================
+   NAVIGATION STYLES
+=============================== */
+.nav-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background: linear-gradient(90deg, #00ffff, #ff00ff);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ===============================
+   BODY AND GENERAL STYLES
+=============================== */
+body {
+  background: linear-gradient(135deg, #000000 0%, #0a0a0a 25%, #1a0d1a 50%, #0d1a0d 75%, #000000 100%);
+  background-attachment: fixed;
+  color: #ffffff;
+}
+
+/* Dark tech sections */
+section {
+  background: rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, 
+    rgba(0, 255, 255, 0.02) 0%, 
+    transparent 25%, 
+    transparent 75%, 
+    rgba(255, 0, 255, 0.02) 100%);
+  pointer-events: none;
+}
+
+/* ===============================
+   SECTION STYLES
+=============================== */
+.section-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 3s ease infinite;
+  text-align: center;
+  letter-spacing: 0.1em;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, #00ffff, #ff00ff);
+  border-radius: 2px;
+}
+
+/* ===============================
+   HERO SECTION STYLES
+=============================== */
+.hero-content {
+  position: relative;
+  z-index: 10;
+}
+
+.typing-text {
+  overflow: hidden;
+  border-right: 3px solid #00ffff;
+  white-space: nowrap;
+  margin: 0 auto;
+  animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
+  max-width: fit-content;
+}
+
+.tech-orbit {
+  animation: orbit-rotate 20s linear infinite;
+}
+
+.orbit-ring {
+  border-style: dashed;
+  animation-timing-function: linear;
+}
+
+.tech-icon {
+  animation: float 3s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+.tech-icon:hover {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 10px currentColor);
+}
+
+/* ===============================
+   SKILL BARS
+=============================== */
+.skill-bar-container {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.skill-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #00ffff 0%, #ff00ff 50%, #ffff00 100%);
+  border-radius: 3px;
+  transform-origin: left;
+  animation: skill-fill 2s ease-out forwards;
+}
+
+/* ===============================
+   CARD EFFECTS
+=============================== */
+.card-3d {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+.card-3d:hover .card-inner {
+  transform: rotateY(5deg) rotateX(5deg) translateZ(20px);
+}
+
+.skill-card,
+.project-card {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.skill-card:hover,
+.project-card:hover {
+  transform: translateY(-10px);
+}
+
+/* ===============================
+   PROJECT STYLES
+=============================== */
+.project-overlay {
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.tech-tag {
+  background: rgba(0, 255, 255, 0.2);
+  color: #00ffff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+/* ===============================
+   FORM STYLES
+=============================== */
+.cyber-input {
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid rgba(0, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.cyber-input:focus {
+  outline: none;
+  border-color: #00ffff;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4), inset 0 0 10px rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.95);
+}
+
+.cyber-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ===============================
+   HOLOGRAM EFFECT
+=============================== */
+.hologram-effect {
+  position: relative;
+}
+
+.avatar-container {
+  position: relative;
+  display: inline-block;
+}
+
+.avatar-border {
+  position: absolute;
+  inset: -10px;
+  background: conic-gradient(from 0deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+  border-radius: 16px;
+  animation: hologram-rotate 4s linear infinite;
+  z-index: -1;
+}
+
+.avatar-image {
+  position: relative;
+  z-index: 1;
+}
+
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00ffff, transparent);
+  animation: scan 3s linear infinite;
+}
+
+/* ===============================
+   FLOATING ANIMATIONS
+=============================== */
+.floating {
+  animation: floating 6s ease-in-out infinite;
+}
+
+.floating-delayed {
+  animation: floating 6s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+/* ===============================
+   BACK TO TOP BUTTON
+=============================== */
+#backToTopBtn {
+  transition: all 0.3s ease;
+  background: linear-gradient(45deg, #00ffff, #0080ff);
+  border: none;
+  color: #000;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 15px rgba(0, 255, 255, 0.4);
+}
+
+#backToTopBtn:hover {
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 8px 25px rgba(0, 255, 255, 0.6);
+}
+
+#backToTopBtn.show {
+  display: block;
+  animation: slideInUp 0.3s ease-out;
+}
+
+/* ===============================
+   UTILITY CLASSES
+=============================== */
+.hide-scroll {
+  overflow: hidden;
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+=============================== */
+@media (max-width: 768px) {
+  .glitch {
+    font-size: 3rem;
+  }
+  
+  .loader-text {
+    font-size: 2rem;
+  }
+  
+  .loader-container {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .loader-ring:nth-child(1) {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .loader-ring:nth-child(2) {
+    width: 120px;
+    height: 120px;
+    top: 15px;
+    left: 15px;
+  }
+  
+  .loader-ring:nth-child(3) {
+    width: 90px;
+    height: 90px;
+    top: 30px;
+    left: 30px;
+  }
+  
+  .tech-orbit {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .neon-content {
+    padding: 1.5rem;
+  }
+}
+
+/* ===============================
+   ANIMATIONS
+=============================== */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse-glow {
+  0% { text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff; }
+  100% { text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff, 0 0 60px #00ffff, 0 0 80px #00ffff; }
+}
+
+@keyframes loading-progress {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); }
+  20% { transform: skew(2deg); }
+  40% { transform: skew(-1deg); }
+  60% { transform: skew(1deg); }
+  80% { transform: skew(-2deg); }
+  100% { transform: skew(0deg); }
+}
+
+@keyframes glitch-anim-1 {
+  0% { 
+    clip: rect(42px, 9999px, 44px, 0);
+    transform: skew(0.5deg);
+  }
+  5% { 
+    clip: rect(12px, 9999px, 59px, 0);
+    transform: skew(0.8deg);
+  }
+  10% { 
+    clip: rect(48px, 9999px, 29px, 0);
+    transform: skew(0.2deg);
+  }
+  100% {
+    clip: rect(42px, 9999px, 44px, 0);
+    transform: skew(0deg);
+  }
+}
+
+@keyframes glitch-anim-2 {
+  0% { 
+    clip: rect(65px, 9999px, 119px, 0);
+    transform: skew(0.1deg);
+  }
+  5% { 
+    clip: rect(52px, 9999px, 74px, 0);
+    transform: skew(0.3deg);
+  }
+  10% { 
+    clip: rect(79px, 9999px, 85px, 0);
+    transform: skew(0.5deg);
+  }
+  100% {
+    clip: rect(65px, 9999px, 119px, 0);
+    transform: skew(0deg);
+  }
+}
+
+@keyframes matrix-fall {
+  0% { 
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% { 
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+@keyframes neon-border-animate {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: #00ffff; }
+}
+
+@keyframes orbit-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-10px) rotate(1deg); }
+  66% { transform: translateY(-5px) rotate(-1deg); }
+}
+
+@keyframes skill-fill {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes hologram-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes scan {
+  0% { transform: translateY(0); opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { transform: translateY(400px); opacity: 0; }
+}
+
+@keyframes slideInUp {
+  0% { 
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  100% { 
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.animate-spin-slow { animation: spin-slow 20s linear infinite; }
+.animate-spin-reverse { animation: spin-reverse 15s linear infinite; }
+
+/* ===============================
+   SCROLL ANIMATIONS
+=============================== */
+.animate-ready {
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-in {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.fadeInUp {
+  transform: translateY(50px);
+}
+
+.animate-in.fadeInUp {
+  transform: translateY(0);
+}
+
+.fadeIn {
+  opacity: 0;
+}
+
+.animate-in.fadeIn {
+  opacity: 1;
+}
+
+.slideInFromLeft {
+  transform: translateX(-100px);
+}
+
+.animate-in.slideInFromLeft {
+  transform: translateX(0);
+}
+
+.slideInFromBottom {
+  transform: translateY(100px);
+}
+
+.animate-in.slideInFromBottom {
+  transform: translateY(0);
+}
+
+.zoomIn {
+  transform: scale(0.5);
+}
+
+.animate-in.zoomIn {
+  transform: scale(1);
+}
+
+/* Mobile menu animations */
+.animate-slide-down {
+  animation: slideDown 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+/* Performance optimizations */
+.slow-connection * {
+  animation-duration: 2s !important;
+  transition-duration: 0.3s !important;
+}
+
+.paused * {
+  animation-play-state: paused !important;
+}
+
+/* Touch device optimizations */
+.touch-device {
+  cursor: default !important;
+}
+
+.touch-device * {
+  cursor: default !important;
+}
+
+/* Page loaded state */
+.page-loaded .hero-content {
+  animation: heroEntrance 1s ease-out;
+}
+
+@keyframes heroEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Enhanced hover states */
+.nav-link.active {
+  color: #00ffff !important;
+  text-shadow: 0 0 10px #00ffff;
+}
+
+.nav-link.active::after {
+  width: 100% !important;
+}
+
+/* Form enhancements */
+.cyber-input.typing {
+  text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+}
+
+/* Loading complete effects */
+.loaded {
+  overflow-x: hidden;
+}
+
+.loaded .animate-ready {
+  transition-delay: 0.1s;
+}
+
+/* Skill bar styles */
+.skill-bar-95 {
+  animation-delay: 0.2s;
+  transform: scaleX(0.95);
+}
+
+.skill-bar-90 {
+  animation-delay: 0.4s;
+  transform: scaleX(0.9);
+}
+
+.skill-bar-85 {
+  animation-delay: 0.6s;
+  transform: scaleX(0.85);
+}
+
+/* Dark tech enhancements */
+.tech-tag {
+  background: rgba(0, 0, 0, 0.8) !important;
+  color: #00ffff !important;
+  border: 1px solid rgba(0, 255, 255, 0.5) !important;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.skill-card .neon-content,
+.project-card .neon-content {
+  background: rgba(0, 0, 0, 0.9) !important;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+/* Enhanced footer */
+footer {
+  background: rgba(0, 0, 0, 0.95) !important;
+  border-top: 1px solid rgba(0, 255, 255, 0.3);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.8);
+}
+
+/* Matrix rain darker effect */
+.matrix-rain {
+  color: #00ff41 !important;
+  text-shadow: 0 0 5px #00ff41;
+  opacity: 0.7;
+}
+
+/* Hologram effect enhancement */
+.avatar-border {
+  background: conic-gradient(from 0deg, #00ffff, #ff00ff, #00ff88, #00ffff) !important;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+}
+
+/* Tech grid pattern overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: -2;
+}
